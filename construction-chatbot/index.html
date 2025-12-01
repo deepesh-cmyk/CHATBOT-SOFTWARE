@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArchitectAI - Construction Planning Chatbot</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/welcome.css">
+    <link rel="stylesheet" href="styles/login.css">
+    <link rel="stylesheet" href="styles/chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Welcome Page -->
+        <div id="welcome-page" class="page active">
+            <div class="welcome-content">
+                <div class="background-effects">
+                    <div class="floating-shape shape-1"></div>
+                    <div class="floating-shape shape-2"></div>
+                    <div class="floating-shape shape-3"></div>
+                </div>
+                
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    <span>ArchitectAI</span>
+                </div>
+                
+                <h1>Design Your Dream Building<br><span class="gradient-text">with AI</span></h1>
+                
+                <p class="subtitle">
+                    Transform your construction ideas into detailed 3D designs instantly. 
+                    Our AI architect understands your vision and creates professional blueprints.
+                </p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-robot feature-icon"></i>
+                        <h3>AI Chat Architect</h3>
+                        <p>Describe your building in natural language and watch the magic happen</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-cube feature-icon"></i>
+                        <h3>3D Visualization</h3>
+                        <p>Real-time 3D models with professional CAD quality</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-palette feature-icon"></i>
+                        <h3>Interior Designs</h3>
+                        <p>Get matching interior design suggestions from our database</p>
+                    </div>
+                </div>
+                
+                <button class="cta-button" id="get-started-btn">
+                    Start Designing
+                </button>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login-page" class="page">
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-header">
+                        <i class="fas fa-building logo-icon"></i>
+                        <h2 id="login-title">Welcome Back</h2>
+                        <p id="login-subtitle">Sign in to continue designing</p>
+                    </div>
+
+                    <form id="login-form" class="login-form">
+                        <div id="name-input-group" class="input-group" style="display: none;">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="name" placeholder="Full Name" required>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="email" placeholder="Email Address" required>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="password" placeholder="Password" required>
+                        </div>
+
+                        <button type="submit" class="login-button" id="login-submit-btn">
+                            Sign In
+                        </button>
+                    </form>
+
+                    <div class="login-footer">
+                        <p id="login-footer-text">
+                            Don't have an account? 
+                            <button type="button" id="toggle-login-btn" class="toggle-button">
+                                Sign Up
+                            </button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Page -->
+        <div id="chat-page" class="page">
+            <div class="chat-page">
+                <header class="chat-header">
+                    <div class="header-left">
+                        <h1>ArchitectAI Designer</h1>
+                        <span class="status">AI Architect Online</span>
+                    </div>
+                    <div class="header-right">
+                        <button class="icon-button" id="upload-btn" type="button">
+                            <i class="fas fa-upload"></i>
+                        </button>
+                        <button class="icon-button" id="settings-btn" type="button">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                        <button class="icon-button" id="logout-btn" type="button">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="chat-layout">
+                    <!-- Left Panel - Chat Interface -->
+                    <div class="chat-panel" id="chat-panel">
+                        <div class="chat-interface">
+                            <div class="chat-messages" id="chat-messages">
+                                <div class="message bot">
+                                    <div class="message-avatar">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <div class="message-content">
+                                        <p>Hello! I'm your AI architect. Describe your dream building - plot dimensions, rooms, style, and any special requirements. I'll create a 3D design for you!</p>
+                                        <span class="message-time" id="initial-time"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chat-input-container">
+                                <div class="chat-input-actions">
+                                    <input type="file" id="file-upload-input" style="display: none;">
+                                    <button class="action-button" id="file-upload-btn" type="button">
+                                        <i class="fas fa-upload"></i>
+                                    </button>
+                                    <button class="action-button" id="voice-input-btn" type="button">
+                                        <i class="fas fa-microphone"></i>
+                                    </button>
+                                </div>
+                                <textarea
+                                    id="chat-input"
+                                    class="chat-input"
+                                    placeholder="Describe your building... (e.g., 'I have a 15x25 meter plot, need 3BHK with garden and car parking')" 
+                                    rows="3"
+                                ></textarea>
+                                <button id="send-btn" class="send-button" type="button">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel - Design Viewer & Input -->
+                    <div class="design-panel">
+                        <div class="panel-tabs">
+                            <button class="tab-button active" data-tab="design" type="button">3D Design</button>
+                            <button class="tab-button" data-tab="input" type="button">Plot Input</button>
+                        </div>
+
+                        <div class="panel-content">
+                            <!-- Design Viewer -->
+                            <div id="design-tab" class="tab-content active">
+                                <div class="design-viewer empty">
+                                    <div class="empty-state">
+                                        <div class="empty-icon">🏗️</div>
+                                        <h3>No Design Generated Yet</h3>
+                                        <p>Chat with the AI architect to create your first 3D building design</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Plot Input -->
+                            <div id="input-tab" class="tab-content">
+                                <div class="plot-input-panel">
+                                    <div class="panel-header">
+                                        <i class="fas fa-ruler-combined header-icon"></i>
+                                        <h3>Plot Dimensions & Requirements</h3>
+                                    </div>
+
+                                    <div class="input-sections">
+                                        <!-- Plot Dimensions -->
+                                        <div class="input-section">
+                                            <h4>
+                                                <i class="fas fa-map"></i>
+                                                Plot Dimensions
+                                            </h4>
+                                            <div class="input-grid">
+                                                <div class="input-group">
+                                                    <label>Width (m)</label>
+                                                    <input type="number" id="plot-width" placeholder="15" min="1">
+                                                </div>
+                                                <div class="input-group">
+                                                    <label>Length (m)</label>
+                                                    <input type="number" id="plot-length" placeholder="25" min="1">
+                                                </div>
+                                                <div class="input-group">
+                                                    <label>Road Width (m)</label>
+                                                    <input type="number" id="road-width" placeholder="9" min="1">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Area Distribution -->
+                                        <div class="input-section">
+                                            <h4>
+                                                <i class="fas fa-home"></i>
+                                                Area Distribution
+                                            </h4>
+                                            <div class="input-grid">
+                                                <div class="input-group">
+                                                    <label>Building Area (sqm)</label>
+                                                    <input type="number" id="building-area" placeholder="200" min="1">
+                                                </div>
+                                                <div class="input-group">
+                                                    <label>
+                                                        <i class="fas fa-tree"></i>
+                                                        Garden Area (sqm)
+                                                    </label>
+                                                    <input type="number" id="garden-area" placeholder="50" min="0">
+                                                </div>
+                                                <div class="input-group">
+                                                    <label>
+                                                        <i class="fas fa-car"></i>
+                                                        Parking Area (sqm)
+                                                    </label>
+                                                    <input type="number" id="parking-area" placeholder="30" min="0">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Building Specifications -->
+                                        <div class="input-section">
+                                            <h4>Building Specifications</h4>
+                                            <div class="input-grid">
+                                                <div class="input-group">
+                                                    <label>Building Type</label>
+                                                    <select id="building-type">
+                                                        <option value="residential">Residential</option>
+                                                        <option value="commercial">Commercial</option>
+                                                        <option value="mixed">Mixed Use</option>
+                                                    </select>
+                                                </div>
+                                                <div class="input-group">
+                                                    <label>Floors</label>
+                                                    <select id="floors">
+                                                        <option value="1">1 Floor</option>
+                                                        <option value="2">2 Floors</option>
+                                                        <option value="3">3 Floors</option>
+                                                        <option value="4">4+ Floors</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Summary -->
+                                        <div class="summary-section">
+                                            <h4>Area Summary</h4>
+                                            <div class="summary-grid">
+                                                <div class="summary-item total">
+                                                    <span>Total Plot Area</span>
+                                                    <strong id="total-area">0 sqm</strong>
+                                                </div>
+                                                <div class="summary-item building">
+                                                    <span>Building Area</span>
+                                                    <strong id="summary-building-area">0 sqm</strong>
+                                                </div>
+                                                <div class="summary-item garden">
+                                                    <span>Garden Area</span>
+                                                    <strong id="summary-garden-area">0 sqm</strong>
+                                                </div>
+                                                <div class="summary-item parking">
+                                                    <span>Parking Area</span>
+                                                    <strong id="summary-parking-area">0 sqm</strong>
+                                                </div>
+                                                <div class="summary-item remaining" id="remaining-area">
+                                                    <span>Remaining Area</span>
+                                                    <strong>0 sqm</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts in correct order -->
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/chat.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
